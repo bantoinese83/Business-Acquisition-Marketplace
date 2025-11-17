@@ -1,0 +1,228 @@
+# Business Acquisition Marketplace
+
+A secure platform for business owners and qualified acquirers to buy and sell businesses.
+
+## Architecture
+
+- **Backend**: Django + Django REST Framework
+- **Frontend**: Next.js + TypeScript
+- **Database**: PostgreSQL
+- **Cache/Queue**: Redis
+- **Task Queue**: Celery
+- **Real-time**: Django Channels (WebSockets)
+
+## Project Structure
+
+```
+.
+├── backend/          # Django backend
+│   ├── config/       # Django project settings
+│   ├── apps/         # Django apps
+│   └── manage.py
+├── frontend/         # Next.js frontend
+│   ├── src/
+│   ├── public/
+│   └── package.json
+├── docker-compose.yml
+├── Dockerfile.backend
+├── Dockerfile.frontend
+└── README.md
+```
+
+## Quick Start
+
+### Prerequisites
+
+- Docker & Docker Compose (optional)
+- Python 3.11+
+- Node.js 18+
+- Make (for Makefile commands)
+
+### Local Development
+
+**Option 1: Using Makefile (Recommended)**
+```bash
+# Initial setup
+make setup
+
+# Start all development servers
+make dev
+
+# Or start individually
+make dev-backend    # Backend only
+make dev-frontend   # Frontend only
+```
+
+**Option 2: Using npm scripts**
+```bash
+# Initial setup
+npm run setup
+
+# Start all development servers
+npm run dev
+```
+
+**Option 3: Using Docker**
+```bash
+# Start all services
+make docker-up
+# or
+npm run docker:up
+```
+
+**Option 4: Manual**
+1. Clone the repository
+2. Copy `.env.example` to `.env` and configure
+3. Run `docker-compose up` for full stack
+4. Or run backend/frontend separately (see below)
+
+### Backend Setup
+
+**Using Makefile:**
+```bash
+make install-backend    # Install dependencies
+make backend-migrate    # Run migrations
+make backend-superuser  # Create superuser
+make backend-run       # Start server
+```
+
+**Or manually:**
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+### Frontend Setup
+
+**Using Makefile:**
+```bash
+make install-frontend  # Install dependencies
+make frontend-run      # Start server
+```
+
+**Or manually:**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## Available Commands
+
+### Makefile Commands
+
+Run `make help` to see all available commands. Common commands:
+
+**Development:**
+- `make dev` - Start all development servers
+- `make dev-backend` - Start only backend
+- `make dev-frontend` - Start only frontend
+- `make status` - Check service status
+
+**Setup & Installation:**
+- `make setup` - Complete initial setup
+- `make install-backend` - Install Python dependencies
+- `make install-frontend` - Install Node.js dependencies
+
+**Database:**
+- `make migrate` - Run migrations
+- `make makemigrations` - Create new migrations
+- `make superuser` - Create Django superuser
+- `make db-reset` - Reset database (WARNING: deletes data)
+
+**Port Management:**
+- `make kill-ports` - Kill all common development ports
+- `make kill-port-8000` - Kill port 8000 (Django)
+- `make kill-port-3000` - Kill port 3000 (Next.js)
+- `make kill-port PORT=8080` - Kill specific port
+
+**Code Quality:**
+- `make lint` - Run all linters
+- `make format` - Format all code
+- `make fix` - Auto-fix linting issues
+- `make test` - Run all tests
+
+**Docker:**
+- `make docker-up` - Start Docker services
+- `make docker-down` - Stop Docker services
+- `make docker-logs` - View Docker logs
+
+**Cleanup:**
+- `make clean` - Clean temporary files
+- `make clean-all` - Deep clean (removes node_modules, venv)
+
+### npm Scripts
+
+All Makefile commands are also available as npm scripts:
+- `npm run dev` - Start all servers
+- `npm run migrate` - Run migrations
+- `npm run lint` - Run linters
+- `npm run kill:ports` - Kill ports
+- `npm run status` - Check status
+- And many more... (see `package.json`)
+
+## Features
+
+- Business listings (public/private)
+- Due diligence data rooms
+- Secure messaging
+- Digital document signing (DocuSign/HelloSign integration)
+- Escrow integration
+- Advanced search & filtering
+- Buyer qualification
+- User profiles
+- Transaction workflow
+- Real-time notifications
+- Automatic S3 bucket creation
+
+## Frontend Routes & Pages
+
+| Route | Description |
+| --- | --- |
+| `/` | Marketing landing page with hero, feature highlights, and CTA buttons |
+| `/login` | Secure sign-in form with validation, error handling, and loading states |
+| `/register` | Buyer/seller registration flow with password confirmation and user-type selection |
+| `/contact` | Contact form with validation for name, email, subject, and message |
+| `/listings` | Placeholder grid prepared for future dynamic listing data |
+| `/how-it-works` | Step-by-step explanation of the transaction workflow |
+| `/about` | Platform mission, differentiators, and trust signals |
+| `/help`, `/blog`, `/privacy`, `/terms` | Supporting information pages ready for content |
+
+All routes follow Next.js App Router conventions and support client-side navigation via reusable components (`Navbar`, `Footer`, `LinkButton`, etc.).
+
+## Forms & Interactions
+
+- **Reusable Inputs**: Shared `Input` component with labels, helper text, error states, and accessibility attributes.
+- **Validation**: Client-side validation for email formats, password strength, and required fields.
+- **Loading States**: Buttons indicate submission progress and disable repeat submissions.
+- **Keyboard Support**: Full keyboard navigation, including Escape to close mobile menus and focus trapping.
+
+## Accessibility & Quality
+
+- **ARIA Attributes** on navigation controls, error banners, and forms.
+- **Focus Management** for the mobile menu and interactive elements.
+- **Responsive Design** across navigation, cards, and forms.
+- **Quality Scripts**: `npm run check:all` or `make check-all` runs type checks, builds, linting, formatting, and dead-code detection.
+
+## API Documentation
+
+API docs available at `/api/docs/` when backend is running.
+
+## S3 Bucket Setup
+
+The application can automatically create the S3 bucket if it doesn't exist:
+
+1. **Automatic (on startup)**: Set `AUTO_CREATE_S3_BUCKET=True` in `.env` (default)
+2. **Manual command**: Run `python manage.py setup_s3_bucket`
+
+The bucket will be created with proper CORS configuration for web access.
+
+## License
+
+Proprietary
+
